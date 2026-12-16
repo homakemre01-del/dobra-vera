@@ -614,8 +614,12 @@ export default function Home() {
     }
     return (
       <div className="flex items-center gap-2.5">
-        <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-500 to-violet-600 flex items-center justify-center shadow-lg shadow-rose-500/20">
-          <Sparkles className="w-5 h-5 text-white" />
+        <div className="w-9 h-9 rounded-xl overflow-hidden border border-white/10 shadow-lg shadow-violet-500/15 bg-zinc-950 shrink-0">
+          <img
+            src="/icon.png"
+            alt={t.brand}
+            className="w-full h-full object-cover"
+          />
         </div>
         <div>
           <div className="flex items-baseline gap-1.5">
@@ -640,35 +644,15 @@ export default function Home() {
           {/* Ambient Backlight Glow */}
           <div className="absolute w-72 h-72 rounded-full bg-gradient-to-tr from-rose-600/20 via-pink-500/15 to-violet-600/25 blur-3xl pointer-events-none" />
 
-          {/* Custom Kage / App Emblem */}
+          {/* Custom App Icon from /public/icon.png */}
           <div className="relative flex items-center justify-center mb-7">
-            <div className="absolute -inset-3 rounded-3xl bg-gradient-to-r from-rose-500/40 to-violet-600/40 blur-xl animate-pulse" />
-            <div className="relative w-20 h-20 rounded-3xl bg-zinc-900/90 border border-white/15 flex items-center justify-center shadow-2xl">
-              <svg
-                viewBox="0 0 64 64"
-                className="w-11 h-11"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <defs>
-                  <linearGradient id="kageGrad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stopColor="#fb7185" />
-                    <stop offset="50%" stopColor="#e879f9" />
-                    <stop offset="100%" stopColor="#8b5cf6" />
-                  </linearGradient>
-                </defs>
-                <path
-                  d="M32 10C18.745 10 8 19.402 8 31C8 36.43 10.365 41.38 14.245 45.105L11.5 54L21.35 50.11C24.64 51.32 28.235 52 32 52C45.255 52 56 42.598 56 31C56 19.402 45.255 10 32 10Z"
-                  stroke="url(#kageGrad)"
-                  strokeWidth="3.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-                <path
-                  d="M32 20L34.7 28.3L43 31L34.7 33.7L32 42L29.3 33.7L21 31L29.3 28.3L32 20Z"
-                  fill="url(#kageGrad)"
-                />
-              </svg>
+            <div className="absolute -inset-3 rounded-3xl bg-gradient-to-r from-rose-500/35 via-fuchsia-500/30 to-violet-600/40 blur-xl animate-pulse" />
+            <div className="relative w-24 h-24 rounded-3xl overflow-hidden border border-white/15 shadow-2xl bg-zinc-950">
+              <img
+                src="/icon.png"
+                alt={t.brand}
+                className="w-full h-full object-cover"
+              />
             </div>
           </div>
 
