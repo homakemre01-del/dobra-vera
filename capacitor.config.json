@@ -1,0 +1,9 @@
+{
+  "appId": "com.emrehomak.dobra",
+  "appName": "Dobra",
+  "webDir": "public",
+  "server": {
+    "url": "https://dobra-vera.vercel.app",
+    "cleartext": false
+  }
+}

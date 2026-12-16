@@ -158,6 +158,10 @@ function getTodayDateStr() {
 }
 
 export default function Home() {
+  // Açılış marka ekranı (Splash) state'leri
+  const [splashVisible, setSplashVisible] = useState(true);
+  const [splashFading, setSplashFading] = useState(false);
+
   const [lang, setLang] = useState('tr');
   const [tier, setTier] = useState('free');
   const [vipCode, setVipCode] = useState('');
@@ -200,8 +204,23 @@ export default function Home() {
   const totalFreeAllowed = 1 + adsWatched;
   const freeRemaining = Math.max(0, totalFreeAllowed - freeUsed);
 
+  // Açılış marka animasyonu zamanlayıcısı (1.4s görünür + 0.5s yumuşak geçiş)
+  useEffect(() => {
+    const fadeTimer = setTimeout(() => setSplashFading(true), 1400);
+    const hideTimer = setTimeout(() => setSplashVisible(false), 1900);
+    return () => {
+      clearTimeout(fadeTimer);
+      clearTimeout(hideTimer);
+    };
+  }, []);
+
   useEffect(() => {
     try {
+      const savedLang = localStorage.getItem('dobra_vera_lang');
+      if (savedLang === 'tr' || savedLang === 'en') {
+        setLang(savedLang);
+      }
+
       const today = getTodayDateStr();
       const quotaData = JSON.parse(localStorage.getItem('dobra_vera_quota') || '{}');
       if (quotaData.date === today) {
@@ -249,6 +268,16 @@ export default function Home() {
     }
   }, []);
 
+  const handleToggleLang = () => {
+    const nextLang = lang === 'tr' ? 'en' : 'tr';
+    setLang(nextLang);
+    try {
+      localStorage.setItem('dobra_vera_lang', nextLang);
+    } catch {
+      // ignore
+    }
+  };
+
   const persistQuota = (newUsed, newAds) => {
     try {
       localStorage.setItem(
@@ -266,7 +295,7 @@ export default function Home() {
 
   useEffect(() => {
     const titles = {
-      default: lang === 'tr' ? 'Dobra — İletişim & Mesaj İçgörüsü' : 'Vera — Message Insight',
+      default: lang === 'tr' ? 'Dobra by Kage — Mesaj İçgörüsü' : 'Vera by Kage — Message Insight',
       calc: lang === 'tr' ? 'Hesap Makinesi' : 'Calculator',
       notes: lang === 'tr' ? 'Notlarım' : 'Quick Notes',
       weather: lang === 'tr' ? 'Hava Durumu • 21°C' : 'Weather • 70°F',
@@ -476,14 +505,18 @@ export default function Home() {
     ctx.fillStyle = '#f43f5e';
     ctx.font = 'bold 54px sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText(t.brand.toUpperCase(), 540, 190);
+    ctx.fillText(t.brand.toUpperCase(), 540, 185);
 
     ctx.fillStyle = '#a1a1aa';
-    ctx.font = '28px sans-serif';
+    ctx.font = '24px sans-serif';
+    ctx.fillText('by Kage', 540, 222);
+
+    ctx.fillStyle = '#71717a';
+    ctx.font = '24px sans-serif';
     ctx.fillText(
       lang === 'tr' ? 'SANSÜRLÜ İLİŞKİ OTOPSİ KARTI' : 'CENSORED MESSAGE INSIGHT CARD',
       540,
-      245
+      272
     );
 
     ctx.fillStyle = '#ffffff';
@@ -585,7 +618,10 @@ export default function Home() {
           <Sparkles className="w-5 h-5 text-white" />
         </div>
         <div>
-          <h1 className="font-bold text-lg tracking-tight text-white">{t.brand}</h1>
+          <div className="flex items-baseline gap-1.5">
+            <h1 className="font-bold text-lg tracking-tight text-white">{t.brand}</h1>
+            <span className="text-[10px] text-zinc-500 font-medium">by Kage</span>
+          </div>
           <p className="text-[11px] text-zinc-400">{t.tagline}</p>
         </div>
       </div>
@@ -594,6 +630,78 @@ export default function Home() {
 
   return (
     <div translate="no" className="min-h-screen bg-zinc-950 text-zinc-100 flex justify-center px-3 py-4 sm:py-8">
+      {/* KAGE BRANDED OPENING SPLASH SCREEN */}
+      {splashVisible && (
+        <div
+          className={`fixed inset-0 z-[100] bg-zinc-950 flex flex-col items-center justify-center px-6 overflow-hidden transition-all duration-500 ${
+            splashFading ? 'opacity-0 scale-105 pointer-events-none' : 'opacity-100 scale-100'
+          }`}
+        >
+          {/* Ambient Backlight Glow */}
+          <div className="absolute w-72 h-72 rounded-full bg-gradient-to-tr from-rose-600/20 via-pink-500/15 to-violet-600/25 blur-3xl pointer-events-none" />
+
+          {/* Custom Kage / App Emblem */}
+          <div className="relative flex items-center justify-center mb-7">
+            <div className="absolute -inset-3 rounded-3xl bg-gradient-to-r from-rose-500/40 to-violet-600/40 blur-xl animate-pulse" />
+            <div className="relative w-20 h-20 rounded-3xl bg-zinc-900/90 border border-white/15 flex items-center justify-center shadow-2xl">
+              <svg
+                viewBox="0 0 64 64"
+                className="w-11 h-11"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <defs>
+                  <linearGradient id="kageGrad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stopColor="#fb7185" />
+                    <stop offset="50%" stopColor="#e879f9" />
+                    <stop offset="100%" stopColor="#8b5cf6" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M32 10C18.745 10 8 19.402 8 31C8 36.43 10.365 41.38 14.245 45.105L11.5 54L21.35 50.11C24.64 51.32 28.235 52 32 52C45.255 52 56 42.598 56 31C56 19.402 45.255 10 32 10Z"
+                  stroke="url(#kageGrad)"
+                  strokeWidth="3.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M32 20L34.7 28.3L43 31L34.7 33.7L32 42L29.3 33.7L21 31L29.3 28.3L32 20Z"
+                  fill="url(#kageGrad)"
+                />
+              </svg>
+            </div>
+          </div>
+
+          {/* Glowing Uppercase App Name (DOBRA / VERA) */}
+          <div className="relative flex flex-col items-center">
+            <div className="absolute -inset-x-8 -inset-y-2 rounded-full bg-gradient-to-r from-rose-500/35 via-fuchsia-500/30 to-violet-600/35 blur-2xl animate-pulse pointer-events-none" />
+            <h1 className="relative text-5xl font-black tracking-[0.22em] uppercase bg-gradient-to-r from-white via-rose-100 to-violet-200 bg-clip-text text-transparent drop-shadow-[0_0_24px_rgba(244,63,94,0.65)] pl-[0.22em]">
+              {t.brand.toUpperCase()}
+            </h1>
+          </div>
+
+          {/* Lowercase Studio Signature: by Kage */}
+          <div className="mt-3 flex items-center justify-center gap-1.5">
+            <span className="text-xs lowercase font-normal tracking-[0.2em] text-zinc-500">
+              by
+            </span>
+            <span className="text-sm font-bold tracking-[0.22em] text-zinc-200">
+              Kage
+            </span>
+          </div>
+
+          {/* Tagline */}
+          <p className="mt-4 text-xs text-zinc-400 text-center max-w-xs">
+            {t.tagline}
+          </p>
+
+          {/* Sleek Loading Bar */}
+          <div className="mt-8 w-28 h-0.5 rounded-full bg-zinc-800/90 overflow-hidden">
+            <div className="h-full w-full bg-gradient-to-r from-rose-500 via-pink-500 to-violet-500 animate-pulse" />
+          </div>
+        </div>
+      )}
+
       <div className="w-full max-w-md space-y-4">
         {/* Top Bar */}
         <header className="flex items-center justify-between bg-zinc-900/90 border border-zinc-800/80 rounded-2xl p-3 backdrop-blur">
@@ -619,7 +727,7 @@ export default function Home() {
             )}
 
             <button
-              onClick={() => setLang((l) => (l === 'tr' ? 'en' : 'tr'))}
+              onClick={handleToggleLang}
               className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-xs font-medium text-zinc-200 transition"
             >
               <Globe className="w-3.5 h-3.5 text-rose-400" />
@@ -1149,13 +1257,17 @@ export default function Home() {
           <p className="text-[10px] text-zinc-500 px-4 leading-relaxed">
             {t.disclaimerShort}
           </p>
-          <button
-            onClick={() => setLegalModalOpen(true)}
-            className="text-[11px] text-zinc-400 hover:text-zinc-200 underline inline-flex items-center gap-1"
-          >
-            <Info className="w-3 h-3" />
-            <span>{t.privacyBtn}</span>
-          </button>
+          <div className="flex items-center justify-center gap-3 text-[11px] text-zinc-400">
+            <span className="font-semibold text-zinc-500">Kage</span>
+            <span>•</span>
+            <button
+              onClick={() => setLegalModalOpen(true)}
+              className="hover:text-zinc-200 underline inline-flex items-center gap-1"
+            >
+              <Info className="w-3 h-3" />
+              <span>{t.privacyBtn}</span>
+            </button>
+          </div>
         </footer>
       </div>
 
@@ -1436,8 +1548,8 @@ export default function Home() {
                   {lang === 'tr' ? '3. Yasal Sorumluluk Reddi:' : '3. Legal Disclaimer:'}
                 </strong>{' '}
                 {lang === 'tr'
-                  ? 'Dobra / Vera yapay zeka tabanlı bir iletişim içgörü aracıdır. Sunulan değerlendirmeler kesin yargı niteliği taşımaz; profesyonel psikolojik danışmanlık, terapi, tıbbi veya hukuki tavsiye yerine geçmez.'
-                  : 'Dobra / Vera is an AI-based communication insight tool. Outputs do not constitute professional psychological counseling, therapy, medical, or legal advice.'}
+                  ? 'Dobra / Vera (Kage) yapay zeka tabanlı bir iletişim içgörü aracıdır. Sunulan değerlendirmeler kesin yargı niteliği taşımaz; profesyonel psikolojik danışmanlık, terapi, tıbbi veya hukuki tavsiye yerine geçmez.'
+                  : 'Dobra / Vera (by Kage) is an AI-based communication insight tool. Outputs do not constitute professional psychological counseling, therapy, medical, or legal advice.'}
               </p>
             </div>
           </div>
