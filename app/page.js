@@ -616,7 +616,7 @@ export default function Home() {
       <div className="flex items-center gap-2.5">
         <div className="w-9 h-9 rounded-xl overflow-hidden border border-white/10 shadow-lg shadow-violet-500/15 bg-zinc-950 shrink-0">
           <img
-            src="/icon.jpg"
+            src="/icon.png"
             alt={t.brand}
             className="w-full h-full object-cover"
           />
@@ -644,12 +644,12 @@ export default function Home() {
           {/* Ambient Backlight Glow */}
           <div className="absolute w-72 h-72 rounded-full bg-gradient-to-tr from-rose-600/20 via-pink-500/15 to-violet-600/25 blur-3xl pointer-events-none" />
 
-          {/* Custom App Icon from /public/icon.jpg */}
+          {/* Custom App Icon from /public/icon.png */}
           <div className="relative flex items-center justify-center mb-7">
             <div className="absolute -inset-3 rounded-3xl bg-gradient-to-r from-rose-500/35 via-fuchsia-500/30 to-violet-600/40 blur-xl animate-pulse" />
             <div className="relative w-24 h-24 rounded-3xl overflow-hidden border border-white/15 shadow-2xl bg-zinc-950">
               <img
-                src="/icon.jpg"
+                src="/icon.png"
                 alt={t.brand}
                 className="w-full h-full object-cover"
               />
