@@ -28,132 +28,94 @@ import {
   Info,
   Image as ImageIcon,
 } from 'lucide-react';
+import { ScreenshotImport } from '../components/ScreenshotImport';
 
 const TEXTS = {
-  tr: {
-    brand: 'Dobra',
-    tagline: 'Satır aralarını insani bir gözle oku',
-    placeholder: 'WhatsApp veya Instagram mesajını buraya yapıştır...',
-    sample1: 'Örnek 1: Yorgun / Masum',
-    sample2: 'Örnek 2: Mesafeli / Kaçıngan',
-    modeLabel: 'Analiz Merceği',
-    modes: {
-      net: { name: 'Net', desc: 'Sakin, ılımlı ve objektif özet', pro: false },
-      filtresiz: { name: 'Filtresiz', desc: 'Yumuşatmadan dürüst gerçekler', pro: true },
-      icgoru: { name: 'İçgörü', desc: 'Empatik derin bağlam okuması', pro: true },
-      hamle: { name: 'Hamle', desc: 'Özsaygıyı koruyan hazır yanıtlar', pro: true },
-    },
-    analyzeBtn: 'Analiz Et',
-    analyzing: 'Satır araları okunuyor...',
-    watchAdBtn: 'Kısa Reklam İzle (+1 Hak Aç)',
-    upgradeBtn: 'Günlük Hak Doldu • Plus / Pro Aç',
-    zeroLogBadge: 'Sıfır Sunucu Kaydı • RAM’de İşlenir ve Anında Silinir',
-    quotaLeft: 'Bugünkü kalan hak',
-    scoreLabel: 'İlgi & Yatırım Skoru',
-    redFlagsLabel: 'Kırmızı Bayrak',
-    noRedFlags: 'Temiz • Manipülasyon Görünmüyor',
-    deepInsightTitle: 'Derin Psikolojik İçgörü',
-    repliesTitle: 'Atabileceğin 3 Dengeli Karşı Hamle',
-    lockedTitle: 'Plus / Pro ile Kilidi Aç',
-    lockedDesc: 'Derin karakter okuması, 3 hazır karşı hamle, 14 günlük kişi hafızası ve kamufle ekran modu.',
-    unlockCta: 'Paketleri İncele',
-    shareCardBtn: 'Sansürlü Dedikodu Kartı İndir',
-    shareNote: 'Mesajların gizli kalır; sadece skor ve etiket paylaşılır.',
-    draftTitle: 'Atmadan Önce Test Et',
-    draftPlaceholder: 'Ona göndermeyi düşündüğün cevabı yaz, kendini küçük düşürüp düşürmediğine bakalım...',
-    draftBtn: 'Cevabımı Puanla',
-    memoryTab: '14 Günlük Hafıza',
-    analyzeTab: 'Mesaj Analizi',
-    modulesTab: 'Yakında',
-    memoryDesc: 'Kişi notları yalnızca kendi cihazında 14 gün tutulur, sonra otomatik silinir.',
-    personNamePlaceholder: 'Kişi adı veya rumuz (örn: Can)',
-    saveMemoryBtn: 'Bu Analizi Kişiye Ekle',
-    disguiseLabel: 'Kamufle Ekran Modu',
-    paywallTitle: 'Dobra Plus & Pro',
-    paywallSubtitle: 'Derdini kimseye anlatamadığın anlarda 7/24 yanında olan dürüst sırdaş.',
-    billingNotice50:
-      '🎉 %50 Lansman Hediyen tanımlı! Google Play mağaza ödemesi açıldığında seçtiğin paket otomatik olarak yarı fiyatına uygulanacaktır.',
-    billingNoticeRegular:
-      'Google Play Faturalandırma (Google Play Billing) mağaza paketi yayına alındığında aktif olacaktır.',
-    giftPrompt: 'Hediye Kodu Kullan',
-    giftPlaceholder: 'Hediye kodunu gir',
-    giftActivate: 'Uygula',
-    giftActiveBadge: '%50 Lansman Hediyesi Aktif • Tüm paketler yarı fiyatına!',
-    disclaimerShort:
-      'Yapay zeka destekli iletişim içgörüsüdür; profesyonel psikolojik veya tıbbi terapi yerine geçmez.',
-    privacyBtn: 'Gizlilik & Kullanım Şartları',
+  brand: 'Dobra',
+  tagline: 'Satır aralarını insani bir gözle oku',
+  placeholder: 'WhatsApp veya Instagram mesajını buraya yapıştır...',
+  modeLabel: 'Analiz Merceği',
+  modes: {
+    net: { name: 'Net', desc: 'Sakin, ılımlı ve objektif özet', pro: false },
+    filtresiz: { name: 'Filtresiz', desc: 'Yumuşatmadan dürüst gerçekler', pro: true },
+    icgoru: { name: 'İçgörü', desc: 'Empatik derin bağlam okuması', pro: true },
+    hamle: { name: 'Hamle', desc: 'Özsaygıyı koruyan hazır yanıtlar', pro: true },
   },
-  en: {
-    brand: 'Vera',
-    tagline: 'Read between the lines with human clarity',
-    placeholder: 'Paste your WhatsApp, iMessage, or Instagram chat here...',
-    sample1: 'Sample 1: Tired / Innocent',
-    sample2: 'Sample 2: Distant / Avoidant',
-    modeLabel: 'Analysis Lens',
-    modes: {
-      net: { name: 'Clear', desc: 'Calm, balanced, objective summary', pro: false },
-      filtresiz: { name: 'Unfiltered', desc: 'Honest truth without sugarcoating', pro: true },
-      icgoru: { name: 'Deep Read', desc: 'Empathetic emotional & attachment read', pro: true },
-      hamle: { name: 'Next Move', desc: 'Self-respecting ready-to-send replies', pro: true },
-    },
-    analyzeBtn: 'Analyze Message',
-    analyzing: 'Reading between the lines...',
-    watchAdBtn: 'Watch Short Ad (+1 Free Read)',
-    upgradeBtn: 'Daily Limit Reached • Unlock Plus / Pro',
-    zeroLogBadge: 'Zero Server Logs • Processed in RAM & Deleted Instantly',
-    quotaLeft: 'Reads left today',
-    scoreLabel: 'Interest & Investment Score',
-    redFlagsLabel: 'Red Flags',
-    noRedFlags: 'Clean • No Manipulation Detected',
-    deepInsightTitle: 'Deep Psychological Insight',
-    repliesTitle: '3 Grounded Replies You Can Send',
-    lockedTitle: 'Unlock with Plus / Pro',
-    lockedDesc: 'Deep character read, 3 ready replies, 14-day local memory & stealth screen mode.',
-    unlockCta: 'View Plans',
-    shareCardBtn: 'Download Censored Share Card',
-    shareNote: 'Your messages stay private; only score & archetype are shared.',
-    draftTitle: 'Test Before You Send',
-    draftPlaceholder: 'Paste the reply you are about to send to check balance & self-respect...',
-    draftBtn: 'Check My Reply',
-    memoryTab: '14-Day Memory',
-    analyzeTab: 'Analyze',
-    modulesTab: 'Coming Soon',
-    memoryDesc: 'Person profiles stay strictly on your device for 14 days, then auto-delete.',
-    personNamePlaceholder: 'Nickname (e.g., Alex)',
-    saveMemoryBtn: 'Save to Person Profile',
-    disguiseLabel: 'Stealth Screen Mode',
-    paywallTitle: 'Vera Plus & Pro',
-    paywallSubtitle: 'Your honest, private confidant whenever you cannot share with anyone else.',
-    billingNotice50:
-      '🎉 Your 50% Launch Gift is active! Once Google Play Billing goes live, your selected plan will automatically apply at half price.',
-    billingNoticeRegular:
-      'Google Play Billing will be activated once the store package is published.',
-    giftPrompt: 'Redeem Gift Code',
-    giftPlaceholder: 'Enter gift code',
-    giftActivate: 'Apply',
-    giftActiveBadge: '50% Launch Gift Active • All plans are half off!',
-    disclaimerShort:
-      'AI-powered communication insight; does not replace professional psychological or medical advice.',
-    privacyBtn: 'Privacy & Terms',
-  },
+  analyzeBtn: 'Analiz Et',
+  analyzing: 'Satır araları okunuyor...',
+  watchAdBtn: 'Kısa Reklam İzle (+1 Hak Aç)',
+  upgradeBtn: 'Günlük Hak Doldu • Plus / Pro Aç',
+  zeroLogBadge: 'Sıfır Sunucu Kaydı • RAM’de İşlenir ve Anında Silinir',
+  quotaLeft: 'Bugünkü kalan hak',
+  scoreLabel: 'İlgi & Yatırım Skoru',
+  redFlagsLabel: 'Kırmızı Bayrak',
+  noRedFlags: 'Temiz • Manipülasyon Görünmüyor',
+  deepInsightTitle: 'Derin Psikolojik İçgörü',
+  repliesTitle: 'Atabileceğin 3 Dengeli Karşı Hamle',
+  lockedTitle: 'Plus / Pro ile Kilidi Aç',
+  lockedDesc: 'Derin karakter okuması, 3 hazır karşı hamle, 14 günlük kişi hafızası ve kamufle ekran modu.',
+  unlockCta: 'Paketleri İncele',
+  shareCardBtn: 'Sansürlü Dedikodu Kartı İndir',
+  shareNote: 'Mesajların gizli kalır; sadece skor ve etiket paylaşılır.',
+  draftTitle: 'Atmadan Önce Test Et',
+  draftPlaceholder: 'Ona göndermeyi düşündüğün cevabı yaz, kendini küçük düşürüp düşürmediğine bakalım...',
+  draftBtn: 'Cevabımı Puanla',
+  memoryTab: '14 Günlük Hafıza',
+  analyzeTab: 'Mesaj Analizi',
+  modulesTab: 'Yakında',
+  memoryDesc: 'Kişi notları yalnızca kendi cihazında 14 gün tutulur, sonra otomatik silinir.',
+  personNamePlaceholder: 'Kişi adı veya rumuz (örn: Can)',
+  saveMemoryBtn: 'Bu Analizi Kişiye Ekle',
+  disguiseLabel: 'Kamufle Ekran Modu',
+  paywallTitle: 'Dobra Plus & Pro',
+  paywallSubtitle: 'Derdini kimseye anlatamadığın anlarda 7/24 yanında olan dürüst sırdaş.',
+  billingNotice50:
+    '🎉 %50 Lansman Hediyen tanımlı! Google Play mağaza ödemesi açıldığında seçtiğin paket otomatik olarak yarı fiyatına uygulanacaktır.',
+  billingNoticeRegular:
+    'Google Play Faturalandırma (Google Play Billing) mağaza paketi yayına alındığında aktif olacaktır.',
+  giftPrompt: 'Hediye Kodu Kullan',
+  giftPlaceholder: 'Hediye kodunu gir',
+  giftActivate: 'Uygula',
+  giftActiveBadge: '%50 Lansman Hediyesi Aktif • Tüm paketler yarı fiyatına!',
+  disclaimerShort:
+    'Yapay zeka destekli iletişim içgörüsüdür; profesyonel psikolojik veya tıbbi terapi yerine geçmez.',
+  privacyBtn: 'Gizlilik & Kullanım Şartları',
 };
 
-const SAMPLES = {
-  tr: {
-    innocent:
-      'Ben: Bugün sesin hiç çıkmadı, iyi misin?\nO: Kusura bakma canım ya sabahtan beri toplantı üstüne toplantı vardı, başım çatlıyor. Eve yeni geçtim, bir duş alıp kendime geleyim arayacağım seni.',
-    avoidant:
-      'Ben: Hafta sonu için plan yapalım mı, özledim seni.\nO: Bakarız ya hafta sonu bir gelsin de, bu aralar kafam çok dolu pek plan yapamıyorum biliyorsun. Sen kendi programını bozma.',
-  },
-  en: {
-    innocent:
-      'Me: Hey, haven’t heard from you all day, everything okay?\nThem: So sorry! Been stuck in back-to-back meetings since morning and have a massive headache. Just got home, gonna shower and call you right after.',
-    avoidant:
-      'Me: Want to make plans for this weekend? Miss you.\nThem: Let’s just see when the weekend gets here, my head is super full lately so I don’t really make plans. Don’t cancel your own plans for me.',
-  },
-};
+
+
+function getArtForAnalysis(res) {
+  if (!res) return '/art/kum-saati.jpeg';
+  const score = res.score || 50;
+  const redFlags = res.redFlagsCount || 0;
+  const archetype = (res.archetype || '').toLowerCase();
+
+  if (redFlags >= 2 || archetype.includes('manipülasyon') || archetype.includes('kaçın') || archetype.includes('maske')) {
+    return '/art/maske.jpeg';
+  }
+  if (score >= 75) {
+    return '/art/yildiz.jpeg';
+  }
+  if (score <= 35) {
+    return '/art/golge.jpeg';
+  }
+  if (redFlags > 0 || archetype.includes('gerilim') || archetype.includes('öfke')) {
+    return '/art/alev.jpeg';
+  }
+  if (archetype.includes('belirsiz') || archetype.includes('karmaşa')) {
+    return '/art/labirent.jpeg';
+  }
+  if (archetype.includes('yakın') || archetype.includes('sıcak') || archetype.includes('samimi')) {
+    return '/art/eller.jpeg';
+  }
+  if (archetype.includes('denge') || archetype.includes('ölçü')) {
+    return '/art/terazi.jpeg';
+  }
+  return '/art/kum-saati.jpeg';
+}
 
 function getTodayDateStr() {
+  if (typeof window === 'undefined') return '2026-01-01';
   return new Date().toISOString().slice(0, 10);
 }
 
@@ -166,7 +128,13 @@ export default function Home() {
   const [tier, setTier] = useState('free');
   const [vipCode, setVipCode] = useState('');
 
-  const [appliedPromoCode, setAppliedPromoCode] = useState('');
+  const [appliedPromoCode, setAppliedPromoCode] = useState(() => {
+    try {
+      if (typeof window === 'undefined') return '';
+      return localStorage.getItem('dobra_vera_promo50') || '';
+    } catch {}
+    return '';
+  });
   const [giftInput, setGiftInput] = useState('');
   const [giftError, setGiftError] = useState('');
   const [giftVerifying, setGiftVerifying] = useState(false);
@@ -180,8 +148,28 @@ export default function Home() {
   const [error, setError] = useState('');
   const [result, setResult] = useState(null);
 
-  const [freeUsed, setFreeUsed] = useState(0);
-  const [adsWatched, setAdsWatched] = useState(0);
+  const [freeUsed, setFreeUsed] = useState(() => {
+    try {
+      if (typeof window === 'undefined') return 0;
+      const today = getTodayDateStr();
+      const quotaData = JSON.parse(localStorage.getItem('dobra_vera_quota') || '{}');
+      if (quotaData.date === today) {
+        return quotaData.used || 0;
+      }
+    } catch {}
+    return 0;
+  });
+  const [adsWatched, setAdsWatched] = useState(() => {
+    try {
+      if (typeof window === 'undefined') return 0;
+      const today = getTodayDateStr();
+      const quotaData = JSON.parse(localStorage.getItem('dobra_vera_quota') || '{}');
+      if (quotaData.date === today) {
+        return quotaData.ads || 0;
+      }
+    } catch {}
+    return 0;
+  });
   const [adModalOpen, setAdModalOpen] = useState(false);
   const [adCountdown, setAdCountdown] = useState(5);
 
@@ -196,9 +184,21 @@ export default function Home() {
 
   const [personName, setPersonName] = useState('');
   const [selectedPerson, setSelectedPerson] = useState('');
-  const [memories, setMemories] = useState([]);
+  const [memories, setMemories] = useState(() => {
+    try {
+      if (typeof window === 'undefined') return [];
+      const savedMemories = JSON.parse(localStorage.getItem('dobra_vera_memories') || '[]');
+      const now = Date.now();
+      const fourteenDays = 14 * 24 * 60 * 60 * 1000;
+      const valid = savedMemories.filter((item) => now - item.createdAt < fourteenDays);
+      localStorage.setItem('dobra_vera_memories', JSON.stringify(valid));
+      return valid;
+    } catch {}
+    return [];
+  });
+  const [nowTime] = useState(() => (typeof window !== 'undefined' ? Date.now() : 0));
 
-  const t = TEXTS[lang];
+  const t = TEXTS;
   const isPaid = tier === 'plus' || tier === 'pro';
   const has50Discount = Boolean(appliedPromoCode);
   const totalFreeAllowed = 1 + adsWatched;
@@ -216,34 +216,21 @@ export default function Home() {
 
   useEffect(() => {
     try {
-      const savedLang = localStorage.getItem('dobra_vera_lang');
-      if (savedLang === 'tr' || savedLang === 'en') {
-        setLang(savedLang);
-      }
-
       const today = getTodayDateStr();
       const quotaData = JSON.parse(localStorage.getItem('dobra_vera_quota') || '{}');
-      if (quotaData.date === today) {
-        setFreeUsed(quotaData.used || 0);
-        setAdsWatched(quotaData.ads || 0);
-      } else {
+      if (quotaData.date !== today) {
         localStorage.setItem(
           'dobra_vera_quota',
-          JSON.stringify({ date: today, used: 0, ads: 0 })
+          JSON.stringify({ date: today, used: freeUsed, ads: adsWatched })
         );
-      }
-
-      const savedPromo = localStorage.getItem('dobra_vera_promo50') || '';
-      if (savedPromo) {
-        setAppliedPromoCode(savedPromo);
       }
 
       const savedVip = localStorage.getItem('dobra_vera_vip') || '';
       if (savedVip) {
-        fetch('/api/analyze', {
+        fetch('/api/Api', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ action: 'redeem_code', giftCode: savedVip, lang }),
+          body: JSON.stringify({ action: 'redeem_code', giftCode: savedVip, lang: 'tr' }),
         })
           .then((r) => r.json())
           .then((d) => {
@@ -257,26 +244,13 @@ export default function Home() {
           .catch(() => {});
       }
 
-      const savedMemories = JSON.parse(localStorage.getItem('dobra_vera_memories') || '[]');
-      const now = Date.now();
-      const fourteenDays = 14 * 24 * 60 * 60 * 1000;
-      const valid = savedMemories.filter((item) => now - item.createdAt < fourteenDays);
-      setMemories(valid);
-      localStorage.setItem('dobra_vera_memories', JSON.stringify(valid));
+
     } catch {
       // ignore storage errors
     }
   }, []);
 
-  const handleToggleLang = () => {
-    const nextLang = lang === 'tr' ? 'en' : 'tr';
-    setLang(nextLang);
-    try {
-      localStorage.setItem('dobra_vera_lang', nextLang);
-    } catch {
-      // ignore
-    }
-  };
+
 
   const persistQuota = (newUsed, newAds) => {
     try {
@@ -315,7 +289,7 @@ export default function Home() {
     setGiftVerifying(true);
     setGiftError('');
     try {
-      const res = await fetch('/api/analyze', {
+      const res = await fetch('/api/Api', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -391,7 +365,7 @@ export default function Home() {
       : '';
 
     try {
-      const res = await fetch('/api/analyze', {
+      const res = await fetch('/api/Api', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -437,7 +411,7 @@ export default function Home() {
     }
     setDraftLoading(true);
     try {
-      const res = await fetch('/api/analyze', {
+      const res = await fetch('/api/Api', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -686,15 +660,15 @@ export default function Home() {
         </div>
       )}
 
-      <div className="w-full max-w-md space-y-4">
-        {/* Top Bar */}
-        <header className="flex items-center justify-between bg-zinc-900/90 border border-zinc-800/80 rounded-2xl p-3 backdrop-blur">
+      <div className="w-full max-w-md space-y-6 pb-20">
+        {/* Top Bar - Editorial Minimalist Header */}
+        <header className="flex items-center justify-between border-b border-zinc-800/40 pb-4 pt-2">
           {renderBrandHeader()}
 
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-2">
             {isPaid ? (
-              <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-violet-500/20 border border-violet-500/50 text-violet-300 flex items-center gap-1">
-                <Crown className="w-3 h-3" />
+              <span className="px-2.5 py-1 rounded text-[11px] font-medium bg-zinc-900 text-zinc-200 border border-zinc-800 flex items-center gap-1">
+                <Crown className="w-3 h-3 text-amber-400" />
                 <span>PRO</span>
               </span>
             ) : (
@@ -703,115 +677,106 @@ export default function Home() {
                   setBillingNoticeOpen(false);
                   setPaywallOpen(true);
                 }}
-                className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-gradient-to-r from-rose-500/20 to-violet-500/20 border border-rose-500/40 text-rose-300 hover:border-rose-400 transition flex items-center gap-1"
+                className="px-2.5 py-1 rounded text-[11px] font-medium bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-zinc-800 transition flex items-center gap-1"
               >
-                <Crown className="w-3 h-3" />
+                <Crown className="w-3 h-3 text-rose-400" />
                 <span>{has50Discount ? 'PLUS %50' : 'PLUS'}</span>
               </button>
             )}
-
-            <button
-              onClick={handleToggleLang}
-              className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-xs font-medium text-zinc-200 transition"
-            >
-              <Globe className="w-3.5 h-3.5 text-rose-400" />
-              <span>{lang.toUpperCase()}</span>
-            </button>
           </div>
         </header>
 
-        {/* Navigation Tabs */}
-        <nav className="grid grid-cols-3 gap-1.5 bg-zinc-900/80 p-1.5 rounded-2xl border border-zinc-800/80">
+        {/* Navigation Tabs - Editorial Underline Style */}
+        <nav className="flex items-center gap-6 border-b border-zinc-800/40 pb-3 text-xs font-medium">
           <button
             onClick={() => setActiveTab('analyze')}
-            className={`py-2 rounded-xl text-xs font-semibold transition ${
+            className={`transition pb-1 relative ${
               activeTab === 'analyze'
-                ? 'bg-zinc-800 text-white shadow'
-                : 'text-zinc-400 hover:text-zinc-200'
+                ? 'text-white font-semibold'
+                : 'text-zinc-500 hover:text-zinc-300'
             }`}
           >
             {t.analyzeTab}
+            {activeTab === 'analyze' && (
+              <span className="absolute -bottom-[13px] left-0 right-0 h-0.5 bg-white" />
+            )}
           </button>
           <button
             onClick={() => setActiveTab('memory')}
-            className={`py-2 rounded-xl text-xs font-semibold transition flex items-center justify-center gap-1 ${
+            className={`transition pb-1 relative flex items-center gap-1.5 ${
               activeTab === 'memory'
-                ? 'bg-zinc-800 text-white shadow'
-                : 'text-zinc-400 hover:text-zinc-200'
+                ? 'text-white font-semibold'
+                : 'text-zinc-500 hover:text-zinc-300'
             }`}
           >
             <span>{t.memoryTab}</span>
-            {!isPaid && <Lock className="w-3 h-3 text-rose-400" />}
+            {!isPaid && <Lock className="w-3 h-3 text-zinc-500" />}
+            {activeTab === 'memory' && (
+              <span className="absolute -bottom-[13px] left-0 right-0 h-0.5 bg-white" />
+            )}
           </button>
           <button
             onClick={() => setActiveTab('modules')}
-            className={`py-2 rounded-xl text-xs font-semibold transition ${
+            className={`transition pb-1 relative ${
               activeTab === 'modules'
-                ? 'bg-zinc-800 text-white shadow'
-                : 'text-zinc-400 hover:text-zinc-200'
+                ? 'text-white font-semibold'
+                : 'text-zinc-500 hover:text-zinc-300'
             }`}
           >
             {t.modulesTab}
+            {activeTab === 'modules' && (
+              <span className="absolute -bottom-[13px] left-0 right-0 h-0.5 bg-white" />
+            )}
           </button>
         </nav>
 
         {/* TAB 1: ANALYZE */}
         {activeTab === 'analyze' && (
-          <main className="space-y-4">
-            <section className="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-4 space-y-3.5 shadow-xl">
-              <div className="flex flex-wrap gap-1.5">
-                <button
-                  onClick={() =>
-                    setMessage(lang === 'tr' ? SAMPLES.tr.innocent : SAMPLES.en.innocent)
-                  }
-                  className="text-[11px] px-2.5 py-1 rounded-lg bg-zinc-800/90 hover:bg-zinc-800 text-zinc-300 border border-zinc-700/70 transition"
-                >
-                  {t.sample1}
-                </button>
-                <button
-                  onClick={() =>
-                    setMessage(lang === 'tr' ? SAMPLES.tr.avoidant : SAMPLES.en.avoidant)
-                  }
-                  className="text-[11px] px-2.5 py-1 rounded-lg bg-zinc-800/90 hover:bg-zinc-800 text-zinc-300 border border-zinc-700/70 transition"
-                >
-                  {t.sample2}
-                </button>
-              </div>
-
+          <main className="space-y-6">
+            <div className="space-y-4">
+              {/* Person Memory Link */}
               {isPaid && memories.length > 0 && (
-                <div className="flex items-center gap-2 bg-zinc-950/70 border border-zinc-800 rounded-xl px-3 py-2">
-                  <FolderHeart className="w-4 h-4 text-violet-400 shrink-0" />
-                  <select
-                    value={selectedPerson}
-                    onChange={(e) => setSelectedPerson(e.target.value)}
-                    className="bg-transparent text-xs text-zinc-200 w-full focus:outline-none"
-                  >
-                    <option value="" className="bg-zinc-900">
-                      {lang === 'tr' ? 'Kişi geçmişi bağla (İsteğe bağlı)' : 'Link person memory (Optional)'}
-                    </option>
-                    {[...new Set(memories.map((m) => m.name))].map((name) => (
-                      <option key={name} value={name} className="bg-zinc-900">
-                        {name}
+                <div className="flex justify-end">
+                  <div className="flex items-center gap-1.5 bg-zinc-900/60 border border-zinc-800/80 rounded px-2.5 py-1">
+                    <FolderHeart className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
+                    <select
+                      value={selectedPerson}
+                      onChange={(e) => setSelectedPerson(e.target.value)}
+                      className="bg-transparent text-[11px] text-zinc-300 focus:outline-none cursor-pointer"
+                    >
+                      <option value="" className="bg-[#09090B]">
+                        Kişi seç (İsteğe bağlı)
                       </option>
-                    ))}
-                  </select>
+                      {[...new Set(memories.map((m) => m.name))].map((name) => (
+                        <option key={name} value={name} className="bg-[#09090B]">
+                          {name}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
                 </div>
               )}
-
+<ScreenshotImport
+  lang="tr"
+  onExtractText={(text) =>
+    setMessage((prev) => (prev ? `${prev}\n\n${text}` : text))
+  }
+/>
+              {/* Main Message Input Area */}
               <textarea
                 rows={5}
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder={t.placeholder}
-                className="w-full bg-zinc-950/80 border border-zinc-800 focus:border-rose-500/60 rounded-xl p-3 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none resize-none"
+                className="w-full bg-[#09090B] border border-zinc-800/90 focus:border-zinc-500 rounded-xl p-4 text-sm text-zinc-100 placeholder-zinc-600 focus:outline-none resize-none transition duration-150"
               />
 
               <div className="space-y-2">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-medium text-zinc-400">{t.modeLabel}</span>
+                <div className="flex items-center justify-between text-xs text-zinc-400 font-medium px-0.5">
+                  <span>{t.modeLabel}</span>
                   {!isPaid && (
                     <span className="text-[11px] text-zinc-500">
-                      {t.quotaLeft}: <strong className="text-zinc-300">{freeRemaining}</strong>
+                      {t.quotaLeft}: <strong className="text-zinc-300 font-normal">{freeRemaining}</strong>
                     </span>
                   )}
                 </div>
@@ -822,19 +787,19 @@ export default function Home() {
                       <button
                         key={key}
                         onClick={() => handleModeSelect(key)}
-                        className={`p-2.5 rounded-xl border text-left transition ${
+                        className={`p-3 rounded-xl border text-left transition duration-150 ${
                           active
-                            ? 'bg-rose-500/15 border-rose-500/60 text-white'
-                            : 'bg-zinc-950/60 border-zinc-800 text-zinc-400 hover:border-zinc-700'
+                            ? 'bg-zinc-900 border-zinc-600 text-white'
+                            : 'bg-zinc-900/30 border-zinc-800/80 text-zinc-400 hover:border-zinc-700'
                         }`}
                       >
                         <div className="flex items-center justify-between">
-                          <span className="text-xs font-semibold">{item.name}</span>
+                          <span className="text-xs font-medium text-zinc-200">{item.name}</span>
                           {item.pro && !isPaid && (
-                            <Lock className="w-3 h-3 text-rose-400" />
+                            <Lock className="w-3 h-3 text-zinc-500" />
                           )}
                         </div>
-                        <p className="text-[10px] text-zinc-500 mt-0.5 line-clamp-1">
+                        <p className="text-[11px] text-zinc-500 mt-1 line-clamp-1 font-light">
                           {item.desc}
                         </p>
                       </button>
@@ -843,15 +808,28 @@ export default function Home() {
                 </div>
               </div>
 
+              {loading && (
+                <div className="my-3 overflow-hidden rounded-2xl border border-zinc-800/80 bg-zinc-900/40 p-4 text-center space-y-3">
+                  <div className="relative w-full h-40 mx-auto overflow-hidden rounded-xl border border-zinc-800/80">
+                    <img
+                      src="/art/kum-saati.jpeg"
+                      alt="Dobra Atmosfer"
+                      className="w-full h-full object-cover animate-pulse duration-700 opacity-90 scale-[1.02]"
+                    />
+                  </div>
+                  <p className="text-xs text-zinc-400 font-light tracking-wide animate-pulse">{t.analyzing}</p>
+                </div>
+              )}
+
               {!isPaid && freeRemaining <= 0 && adsWatched < 2 ? (
                 <button
                   onClick={() => {
                     setAdCountdown(5);
                     setAdModalOpen(true);
                   }}
-                  className="w-full py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-sm flex items-center justify-center gap-2 shadow-lg transition"
+                  className="w-full py-3.5 rounded-xl bg-zinc-200 hover:bg-white text-zinc-950 font-medium text-sm flex items-center justify-center gap-2 transition duration-150"
                 >
-                  <Play className="w-4 h-4 fill-current" />
+                  <Play className="w-4 h-4 fill-current text-zinc-950" />
                   <span>{t.watchAdBtn} ({2 - adsWatched}/2)</span>
                 </button>
               ) : !isPaid && freeRemaining <= 0 ? (
@@ -860,25 +838,25 @@ export default function Home() {
                     setBillingNoticeOpen(false);
                     setPaywallOpen(true);
                   }}
-                  className="w-full py-3.5 rounded-xl bg-gradient-to-r from-rose-500 to-violet-600 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg transition"
+                  className="w-full py-3.5 rounded-xl bg-zinc-200 hover:bg-white text-zinc-950 font-medium text-sm flex items-center justify-center gap-2 transition duration-150"
                 >
-                  <Crown className="w-4 h-4" />
+                  <Crown className="w-4 h-4 text-zinc-950" />
                   <span>{t.upgradeBtn}</span>
                 </button>
               ) : (
                 <button
                   onClick={handleAnalyze}
                   disabled={loading || !message.trim()}
-                  className="w-full py-3.5 rounded-xl bg-gradient-to-r from-rose-500 to-violet-600 hover:opacity-95 disabled:opacity-40 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-rose-500/20 transition"
+                  className="w-full py-3.5 rounded-xl bg-zinc-100 hover:bg-white disabled:opacity-30 text-zinc-950 font-medium text-sm flex items-center justify-center gap-2 transition duration-150"
                 >
                   {loading ? (
                     <span key="loading" className="flex items-center justify-center gap-2">
-                      <RefreshCw className="w-4 h-4 animate-spin" />
+                      <RefreshCw className="w-4 h-4 animate-spin text-zinc-950" />
                       <span>{t.analyzing}</span>
                     </span>
                   ) : (
                     <span key="idle" className="flex items-center justify-center gap-2">
-                      <Sparkles className="w-4 h-4" />
+                      <Sparkles className="w-4 h-4 text-zinc-950" />
                       <span>{t.analyzeBtn}</span>
                     </span>
                   )}
@@ -886,61 +864,80 @@ export default function Home() {
               )}
 
               {error && (
-                <p className="text-xs text-rose-400 bg-rose-500/10 border border-rose-500/30 rounded-xl p-2.5 text-center">
+                <p className="text-xs text-rose-400 bg-rose-500/10 border border-rose-500/20 rounded-xl p-3 text-center">
                   {error}
                 </p>
               )}
 
-              <div className="flex items-center justify-center gap-1.5 pt-1 text-[11px] text-emerald-400/90">
-                <Shield className="w-3.5 h-3.5 shrink-0" />
+              <div className="flex items-center justify-center gap-1.5 pt-1 text-[11px] text-zinc-500 font-light">
+                <Shield className="w-3.5 h-3.5 shrink-0 text-zinc-400" />
                 <span>{t.zeroLogBadge}</span>
               </div>
-            </section>
+            </div>
 
             {/* ANALYSIS RESULT SECTION */}
             {result && (
-              <section className="bg-zinc-900/95 border border-zinc-800 rounded-2xl p-4 space-y-4 shadow-2xl">
-                <div className="flex items-center justify-between bg-zinc-950/80 border border-zinc-800 rounded-2xl p-4">
+              <section className="border-t border-zinc-800/60 pt-6 space-y-6">
+                {/* Atmospheric Scene Art */}
+                <div className="relative w-full h-44 overflow-hidden rounded-2xl border border-zinc-800/80 shadow-2xl bg-zinc-900 mb-2">
+                  <img
+                    src={getArtForAnalysis(result)}
+                    alt="Atmosferik Sahne"
+                    className="w-full h-full object-cover opacity-90 transition-all duration-700 hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#09090B] via-transparent to-transparent opacity-80" />
+                  <span className="absolute bottom-3 left-4 text-[11px] font-medium text-zinc-300 tracking-wider uppercase bg-zinc-950/70 px-2.5 py-1 rounded border border-zinc-800/80 backdrop-blur-sm">
+                    {result.archetype}
+                  </span>
+                </div>
+
+                {/* Score & Archetype Header */}
+                <div className="flex items-baseline justify-between">
                   <div>
-                    <span className="text-[11px] uppercase tracking-wider text-zinc-400">
+                    <span className="text-[11px] uppercase tracking-widest text-zinc-500 font-medium">
                       {t.scoreLabel}
                     </span>
-                    <div className="text-4xl font-extrabold text-white mt-0.5">
+                    <div className="text-5xl font-light text-white tracking-tight mt-1">
                       %{result.score}
                     </div>
-                    <span className="inline-block mt-2 px-3 py-1 rounded-full text-xs font-semibold bg-rose-500/15 text-rose-300 border border-rose-500/30">
-                      {result.archetype}
-                    </span>
                   </div>
 
-                  <div className="text-right space-y-2">
-                    <span className="text-[10px] px-2 py-0.5 rounded bg-zinc-800 text-zinc-400">
+                  <div className="text-right space-y-1">
+                    <span className="text-[11px] text-zinc-400 font-medium block">
+                      {result.archetype}
+                    </span>
+                    <span className="text-[10px] text-zinc-600 block">
                       {result.modelUsed}
                     </span>
-                    <div
-                      className={`flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-xl border ${
-                        result.redFlagsCount > 0
-                          ? 'bg-rose-500/10 border-rose-500/30 text-rose-300'
-                          : 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300'
-                      }`}
-                    >
-                      <AlertTriangle className="w-3.5 h-3.5" />
-                      <span>
-                        {result.redFlagsCount > 0
-                          ? `${result.redFlagsCount} ${t.redFlagsLabel}`
-                          : t.noRedFlags}
-                      </span>
-                    </div>
                   </div>
                 </div>
 
-                <div className="bg-zinc-950/60 border border-zinc-800/90 rounded-xl p-3.5 space-y-2">
-                  <p className="text-sm text-zinc-200 leading-relaxed">{result.summary}</p>
+                {/* Red Flags / Clean Status Hairline Banner */}
+                <div className="border-y border-zinc-800/40 py-3 flex items-center justify-between text-xs">
+                  <div
+                    className={`flex items-center gap-2 font-medium ${
+                      result.redFlagsCount > 0 ? 'text-rose-400' : 'text-emerald-400'
+                    }`}
+                  >
+                    <AlertTriangle className="w-4 h-4" />
+                    <span>
+                      {result.redFlagsCount > 0
+                        ? `${result.redFlagsCount} ${t.redFlagsLabel}`
+                        : t.noRedFlags}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Summary Paragraph */}
+                <div className="space-y-3">
+                  <p className="text-sm font-light text-zinc-300 leading-relaxed">
+                    {result.summary}
+                  </p>
                   {result.redFlags?.length > 0 && (
-                    <ul className="space-y-1 pt-1 border-t border-zinc-800/80">
+                    <ul className="space-y-1.5 pt-2 border-t border-zinc-800/40">
                       {result.redFlags.map((flag, i) => (
-                        <li key={i} className="text-xs text-rose-300 flex items-start gap-1.5">
-                          <span>•</span>
+                        <li key={i} className="text-xs text-rose-300/90 flex items-start gap-2 font-light">
+                          <span className="text-rose-500">•</span>
                           <span>{flag}</span>
                         </li>
                       ))}
@@ -948,142 +945,150 @@ export default function Home() {
                   )}
                 </div>
 
+                {/* Paid Deep Insight & Replies */}
                 {isPaid ? (
-                  <div className="space-y-3">
-                    <div className="bg-violet-500/10 border border-violet-500/30 rounded-xl p-3.5 space-y-1.5">
-                      <h3 className="text-xs font-bold text-violet-300 flex items-center gap-1.5">
-                        <Eye className="w-3.5 h-3.5" />
+                  <div className="space-y-6 pt-2">
+                    <div className="border-t border-zinc-800/60 pt-4 space-y-2">
+                      <h3 className="text-xs font-medium text-zinc-400 flex items-center gap-2 uppercase tracking-wider">
+                        <Eye className="w-3.5 h-3.5 text-zinc-400" />
                         <span>{t.deepInsightTitle}</span>
                       </h3>
-                      <p className="text-xs text-zinc-200 leading-relaxed">
+                      <p className="text-xs font-light text-zinc-300 leading-relaxed">
                         {result.deepInsight}
                       </p>
                     </div>
 
-                    <div className="space-y-2">
-                      <h3 className="text-xs font-bold text-zinc-300 flex items-center gap-1.5">
-                        <MessageSquare className="w-3.5 h-3.5 text-rose-400" />
+                    <div className="border-t border-zinc-800/60 pt-4 space-y-3">
+                      <h3 className="text-xs font-medium text-zinc-400 flex items-center gap-2 uppercase tracking-wider">
+                        <MessageSquare className="w-3.5 h-3.5 text-zinc-400" />
                         <span>{t.repliesTitle}</span>
                       </h3>
-                      {result.replies?.map((rep, idx) => (
-                        <div
-                          key={idx}
-                          className="bg-zinc-950/80 border border-zinc-800 rounded-xl p-3 flex items-start justify-between gap-2"
-                        >
-                          <div>
-                            <span className="text-[10px] font-semibold text-rose-400">
-                              {rep.tone}
-                            </span>
-                            <p className="text-xs text-zinc-200 mt-0.5">{rep.text}</p>
-                          </div>
-                          <button
-                            onClick={() => copyReply(rep.text, idx)}
-                            className="p-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 shrink-0"
+                      <div className="space-y-2.5">
+                        {result.replies?.map((rep, idx) => (
+                          <div
+                            key={idx}
+                            className="bg-zinc-900/30 border border-zinc-800/70 rounded-xl p-3.5 flex items-start justify-between gap-3"
                           >
-                            {copiedIdx === idx ? (
-                              <span key="copied">
-                                <Check className="w-3.5 h-3.5 text-emerald-400" />
+                            <div className="space-y-1">
+                              <span className="text-[10px] uppercase tracking-wider font-medium text-zinc-400 block">
+                                {rep.tone}
                               </span>
-                            ) : (
-                              <span key="copy">
-                                <Copy className="w-3.5 h-3.5" />
-                              </span>
-                            )}
-                          </button>
-                        </div>
-                      ))}
+                              <p className="text-xs font-light text-zinc-200">{rep.text}</p>
+                            </div>
+                            <button
+                              onClick={() => copyReply(rep.text, idx)}
+                              className="p-2 rounded bg-zinc-900 hover:bg-zinc-800 text-zinc-400 hover:text-zinc-200 shrink-0 transition"
+                            >
+                              {copiedIdx === idx ? (
+                                <span key="copied">
+                                  <Check className="w-3.5 h-3.5 text-emerald-400" />
+                                </span>
+                              ) : (
+                                <span key="copy">
+                                  <Copy className="w-3.5 h-3.5" />
+                                </span>
+                              )}
+                            </button>
+                          </div>
+                        ))}
+                      </div>
                     </div>
 
-                    <div className="flex gap-2 pt-1">
+                    {/* Save to Person Profile */}
+                    <div className="border-t border-zinc-800/60 pt-4 flex gap-2">
                       <input
                         type="text"
                         value={personName}
                         onChange={(e) => setPersonName(e.target.value)}
                         placeholder={t.personNamePlaceholder}
-                        className="flex-1 bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-zinc-100 focus:outline-none"
+                        className="flex-1 bg-[#09090B] border border-zinc-800/90 rounded-xl px-3.5 py-2.5 text-xs text-zinc-100 placeholder-zinc-600 focus:outline-none focus:border-zinc-600 transition"
                       />
                       <button
                         onClick={handleSaveMemory}
-                        className="px-3 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-zinc-200 flex items-center gap-1.5"
+                        className="px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-xs font-medium text-zinc-200 flex items-center gap-1.5 transition"
                       >
-                        <UserPlus className="w-3.5 h-3.5 text-violet-400" />
+                        <UserPlus className="w-3.5 h-3.5 text-zinc-400" />
                         <span>{t.saveMemoryBtn}</span>
                       </button>
                     </div>
                   </div>
                 ) : (
-                  <div className="relative rounded-2xl overflow-hidden border border-rose-500/30 bg-zinc-950/90 p-4">
-                    <div className="blur-sm select-none pointer-events-none space-y-2 opacity-50">
-                      <div className="h-4 bg-zinc-700 rounded w-1/2" />
-                      <div className="h-3 bg-zinc-800 rounded w-full" />
-                      <div className="h-3 bg-zinc-800 rounded w-5/6" />
-                      <div className="h-10 bg-zinc-800 rounded w-full mt-2" />
-                    </div>
-                    <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-4 bg-zinc-950/75 backdrop-blur-[2px]">
-                      <Lock className="w-6 h-6 text-rose-400 mb-1.5" />
-                      <h4 className="text-sm font-bold text-white">{t.lockedTitle}</h4>
-                      <p className="text-[11px] text-zinc-300 mt-1 max-w-xs">
-                        {t.lockedDesc}
-                      </p>
-                      <button
-                        onClick={() => {
-                          setBillingNoticeOpen(false);
-                          setPaywallOpen(true);
-                        }}
-                        className="mt-3 px-4 py-2 rounded-xl bg-gradient-to-r from-rose-500 to-violet-600 text-xs font-bold text-white shadow-lg"
-                      >
-                        {t.unlockCta}
-                      </button>
+                  <div className="border-t border-zinc-800/60 pt-4">
+                    <div className="relative rounded-2xl overflow-hidden border border-zinc-800/80 bg-zinc-900/30 p-5">
+                      <div className="blur-sm select-none pointer-events-none space-y-2 opacity-30">
+                        <div className="h-4 bg-zinc-800 rounded w-1/2" />
+                        <div className="h-3 bg-zinc-800 rounded w-full" />
+                        <div className="h-3 bg-zinc-800 rounded w-5/6" />
+                      </div>
+                      <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-4 bg-[#09090B]/85 backdrop-blur-[1px]">
+                        <Lock className="w-5 h-5 text-zinc-400 mb-2" />
+                        <h4 className="text-xs font-medium text-white">{t.lockedTitle}</h4>
+                        <p className="text-[11px] font-light text-zinc-400 mt-1 max-w-xs">
+                          {t.lockedDesc}
+                        </p>
+                        <button
+                          onClick={() => {
+                            setBillingNoticeOpen(false);
+                            setPaywallOpen(true);
+                          }}
+                          className="mt-3 px-4 py-2 rounded-xl bg-zinc-100 hover:bg-white text-zinc-950 text-xs font-medium transition"
+                        >
+                          {t.unlockCta}
+                        </button>
+                      </div>
                     </div>
                   </div>
                 )}
 
-                <div className="pt-1 space-y-1">
-                  <button
-                    onClick={handleDownloadShareCard}
-                    className="w-full py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-xs font-semibold text-zinc-100 flex items-center justify-center gap-2 transition"
-                  >
-                    <Share2 className="w-4 h-4 text-rose-400" />
-                    <span>{t.shareCardBtn}</span>
-                  </button>
-                  <p className="text-[10px] text-zinc-500 text-center">{t.shareNote}</p>
-                </div>
-
-                <div className="border-t border-zinc-800 pt-3 space-y-2">
-                  <h4 className="text-xs font-bold text-zinc-300 flex items-center gap-1.5">
-                    <Send className="w-3.5 h-3.5 text-violet-400" />
-                    <span>{t.draftTitle}</span>
-                  </h4>
-                  <div className="flex gap-2">
-                    <input
-                      type="text"
-                      value={draftReply}
-                      onChange={(e) => setDraftReply(e.target.value)}
-                      placeholder={t.draftPlaceholder}
-                      className="flex-1 bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-zinc-100 focus:outline-none"
-                    />
+                {/* Share Card & Test Draft Reply */}
+                <div className="border-t border-zinc-800/60 pt-6 space-y-6">
+                  <div className="space-y-2">
                     <button
-                      onClick={handleCheckDraft}
-                      disabled={draftLoading}
-                      className="px-3 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-xs font-semibold text-white shrink-0"
+                      onClick={handleDownloadShareCard}
+                      className="w-full py-3 rounded-xl bg-zinc-900/60 hover:bg-zinc-900 border border-zinc-800 text-xs font-medium text-zinc-200 flex items-center justify-center gap-2 transition"
                     >
-                      <span key={draftLoading ? 'draft-loading' : 'draft-idle'}>
-                        {draftLoading ? '...' : t.draftBtn}
-                      </span>
+                      <Share2 className="w-4 h-4 text-zinc-400" />
+                      <span>{t.shareCardBtn}</span>
                     </button>
+                    <p className="text-[10px] text-zinc-500 text-center font-light">{t.shareNote}</p>
                   </div>
-                  {draftResult && (
-                    <div className="bg-zinc-950 border border-violet-500/30 rounded-xl p-3 space-y-1 text-xs">
-                      <div className="flex justify-between font-bold text-violet-300">
-                        <span>{draftResult.verdict}</span>
-                        <span>%{draftResult.score}</span>
-                      </div>
-                      <p className="text-zinc-300">{draftResult.feedback}</p>
-                      <p className="text-emerald-300 pt-1">
-                        → {draftResult.betterAlternative}
-                      </p>
+
+                  <div className="border-t border-zinc-800/60 pt-4 space-y-3">
+                    <h4 className="text-xs font-medium text-zinc-400 flex items-center gap-2 uppercase tracking-wider">
+                      <Send className="w-3.5 h-3.5 text-zinc-400" />
+                      <span>{t.draftTitle}</span>
+                    </h4>
+                    <div className="flex gap-2">
+                      <input
+                        type="text"
+                        value={draftReply}
+                        onChange={(e) => setDraftReply(e.target.value)}
+                        placeholder={t.draftPlaceholder}
+                        className="flex-1 bg-[#09090B] border border-zinc-800/90 rounded-xl px-3.5 py-2.5 text-xs text-zinc-100 placeholder-zinc-600 focus:outline-none focus:border-zinc-600 transition"
+                      />
+                      <button
+                        onClick={handleCheckDraft}
+                        disabled={draftLoading}
+                        className="px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-xs font-medium text-zinc-200 shrink-0 transition"
+                      >
+                        <span key={draftLoading ? 'draft-loading' : 'draft-idle'}>
+                          {draftLoading ? '...' : t.draftBtn}
+                        </span>
+                      </button>
                     </div>
-                  )}
+                    {draftResult && (
+                      <div className="bg-zinc-900/40 border border-zinc-800 rounded-xl p-3.5 space-y-1.5 text-xs font-light">
+                        <div className="flex justify-between font-medium text-zinc-200">
+                          <span>{draftResult.verdict}</span>
+                          <span>%{draftResult.score}</span>
+                        </div>
+                        <p className="text-zinc-300">{draftResult.feedback}</p>
+                        <p className="text-zinc-200 pt-1 border-t border-zinc-800/40 font-normal">
+                          → {draftResult.betterAlternative}
+                        </p>
+                      </div>
+                    )}
+                  </div>
                 </div>
               </section>
             )}
@@ -1137,16 +1142,14 @@ export default function Home() {
               <p className="text-[11px] text-zinc-400">{t.memoryDesc}</p>
               {memories.length === 0 ? (
                 <div className="text-center py-8 text-xs text-zinc-500">
-                  {lang === 'tr'
-                    ? 'Henüz cihazına kaydedilmiş kişi notu yok.'
-                    : 'No local person profiles saved yet.'}
+                  Henüz cihazına kaydedilmiş kişi notu yok.
                 </div>
               ) : (
                 <div className="space-y-2">
                   {memories.map((m) => {
                     const daysLeft = Math.max(
                       1,
-                      14 - Math.floor((Date.now() - m.createdAt) / (1000 * 60 * 60 * 24))
+                      14 - Math.floor((nowTime - m.createdAt) / (1000 * 60 * 60 * 24))
                     );
                     return (
                       <div
@@ -1160,7 +1163,7 @@ export default function Home() {
                               %{m.score} • {m.archetype}
                             </span>
                             <span className="text-[10px] text-zinc-500">
-                              {daysLeft} {lang === 'tr' ? 'gün kaldı' : 'days left'}
+                              {daysLeft} gün kaldı
                             </span>
                           </div>
                           <p className="text-xs text-zinc-400 mt-1">{m.summary}</p>
@@ -1183,22 +1186,7 @@ export default function Home() {
         {/* TAB 3: UPCOMING MODULES */}
         {activeTab === 'modules' && (
           <section className="space-y-3">
-            <div className="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-4 space-y-1.5">
-              <div className="flex items-center justify-between">
-                <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                  <ImageIcon className="w-4 h-4 text-sky-400" />
-                  <span>{lang === 'tr' ? 'Cihaz İçi Ekran Görüntüsü Okuyucu' : 'On-Device Screenshot OCR'}</span>
-                </h3>
-                <span className="text-[10px] px-2 py-0.5 rounded-full bg-violet-500/20 text-violet-300">
-                  V1.1
-                </span>
-              </div>
-              <p className="text-xs text-zinc-400">
-                {lang === 'tr'
-                  ? 'Sohbet ekran görüntülerini sunucuya yüklemeden doğrudan telefonunun içinde metne çevirip analiz et.'
-                  : 'Extract text from chat screenshots locally on your phone without uploading photos.'}
-              </p>
-            </div>
+            
 
             <div className="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-4 space-y-1.5">
               <div className="flex items-center justify-between">
