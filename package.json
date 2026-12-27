@@ -9,9 +9,11 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@capacitor-community/admob": "^9.1.2",
     "@capacitor/android": "^9.2.0",
     "@capacitor/cli": "^9.2.0",
     "@capacitor/core": "^9.2.0",
+    "@revenuecat/purchases-capacitor": "^15.5.1",
     "framer-motion": "^15.0.3",
     "lucide-react": "^1.93.0",
     "next": "16.5.2",

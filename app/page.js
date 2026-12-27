@@ -29,6 +29,12 @@ import {
   Image as ImageIcon,
 } from 'lucide-react';
 import { ScreenshotImport } from '../components/ScreenshotImport';
+import {
+  initBilling,
+  checkSubscriptionStatus,
+  purchaseDobraPlan,
+  restoreDobraPurchases,
+} from '../lib/billing';
 
 const TEXTS = {
   brand: 'Dobra',
@@ -82,8 +88,6 @@ const TEXTS = {
   privacyBtn: 'Gizlilik & Kullanım Şartları',
 };
 
-
-
 function getArtForAnalysis(res) {
   if (!res) return '/art/kum-saati.jpeg';
   const score = res.score || 50;
@@ -120,7 +124,6 @@ function getTodayDateStr() {
 }
 
 export default function Home() {
-  // Açılış marka ekranı (Splash) state'leri
   const [splashVisible, setSplashVisible] = useState(true);
   const [splashFading, setSplashFading] = useState(false);
 
@@ -138,6 +141,8 @@ export default function Home() {
   const [giftInput, setGiftInput] = useState('');
   const [giftError, setGiftError] = useState('');
   const [giftVerifying, setGiftVerifying] = useState(false);
+  const [restoreLoading, setRestoreLoading] = useState(false);
+  const [restoreMsg, setRestoreMsg] = useState('');
 
   const [activeTab, setActiveTab] = useState('analyze');
   const [disguise, setDisguise] = useState('default');
@@ -204,7 +209,6 @@ export default function Home() {
   const totalFreeAllowed = 1 + adsWatched;
   const freeRemaining = Math.max(0, totalFreeAllowed - freeUsed);
 
-  // Açılış marka animasyonu zamanlayıcısı (1.4s görünür + 0.5s yumuşak geçiş)
   useEffect(() => {
     const fadeTimer = setTimeout(() => setSplashFading(true), 1400);
     const hideTimer = setTimeout(() => setSplashVisible(false), 1900);
@@ -215,6 +219,15 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
+    const setupBilling = async () => {
+      await initBilling();
+      const status = await checkSubscriptionStatus();
+      if (status !== 'free') {
+        setTier(status);
+      }
+    };
+    setupBilling();
+
     try {
       const today = getTodayDateStr();
       const quotaData = JSON.parse(localStorage.getItem('dobra_vera_quota') || '{}');
@@ -243,14 +256,48 @@ export default function Home() {
           })
           .catch(() => {});
       }
-
-
     } catch {
       // ignore storage errors
     }
   }, []);
 
+  const handlePlanPurchase = async (planId) => {
+    const resultStatus = await purchaseDobraPlan(planId);
+    if (resultStatus === 'web') {
+      setBillingNoticeOpen(true);
+      return;
+    }
+    if (resultStatus === 'pro' || resultStatus === 'plus') {
+      setTier(resultStatus);
+      setPaywallOpen(false);
+    }
+  };
 
+  const handleRestore = async () => {
+    setRestoreLoading(true);
+    setRestoreMsg('');
+    try {
+      const status = await restoreDobraPurchases();
+      if (status === 'pro' || status === 'plus') {
+        setTier(status);
+        setPaywallOpen(false);
+      } else {
+        setRestoreMsg(
+          lang === 'tr'
+            ? 'Aktif bir abonelik veya satın alma bulunamadı.'
+            : 'No active subscription or purchase found.'
+        );
+      }
+    } catch {
+      setRestoreMsg(
+        lang === 'tr'
+          ? 'Geri yükleme şu an yapılamadı.'
+          : 'Restore could not be completed.'
+      );
+    } finally {
+      setRestoreLoading(false);
+    }
+  };
 
   const persistQuota = (newUsed, newAds) => {
     try {
@@ -463,6 +510,7 @@ export default function Home() {
     canvas.width = 1080;
     canvas.height = 1350;
     const ctx = canvas.getContext('2d');
+    if (!ctx) return;
 
     const grad = ctx.createLinearGradient(0, 0, 1080, 1350);
     grad.addColorStop(0, '#09090b');
@@ -615,10 +663,8 @@ export default function Home() {
             splashFading ? 'opacity-0 scale-105 pointer-events-none' : 'opacity-100 scale-100'
           }`}
         >
-          {/* Ambient Backlight Glow */}
           <div className="absolute w-72 h-72 rounded-full bg-gradient-to-tr from-rose-600/20 via-pink-500/15 to-violet-600/25 blur-3xl pointer-events-none" />
 
-          {/* Custom App Icon from /public/icon.png */}
           <div className="relative flex items-center justify-center mb-7">
             <div className="absolute -inset-3 rounded-3xl bg-gradient-to-r from-rose-500/35 via-fuchsia-500/30 to-violet-600/40 blur-xl animate-pulse" />
             <div className="relative w-24 h-24 rounded-3xl overflow-hidden border border-white/15 shadow-2xl bg-zinc-950">
@@ -630,7 +676,6 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Glowing Uppercase App Name (DOBRA / VERA) */}
           <div className="relative flex flex-col items-center">
             <div className="absolute -inset-x-8 -inset-y-2 rounded-full bg-gradient-to-r from-rose-500/35 via-fuchsia-500/30 to-violet-600/35 blur-2xl animate-pulse pointer-events-none" />
             <h1 className="relative text-5xl font-black tracking-[0.22em] uppercase bg-gradient-to-r from-white via-rose-100 to-violet-200 bg-clip-text text-transparent drop-shadow-[0_0_24px_rgba(244,63,94,0.65)] pl-[0.22em]">
@@ -638,7 +683,6 @@ export default function Home() {
             </h1>
           </div>
 
-          {/* Lowercase Studio Signature: by Kage */}
           <div className="mt-3 flex items-center justify-center gap-1.5">
             <span className="text-xs lowercase font-normal tracking-[0.2em] text-zinc-500">
               by
@@ -648,12 +692,10 @@ export default function Home() {
             </span>
           </div>
 
-          {/* Tagline */}
           <p className="mt-4 text-xs text-zinc-400 text-center max-w-xs">
             {t.tagline}
           </p>
 
-          {/* Sleek Loading Bar */}
           <div className="mt-8 w-28 h-0.5 rounded-full bg-zinc-800/90 overflow-hidden">
             <div className="h-full w-full bg-gradient-to-r from-rose-500 via-pink-500 to-violet-500 animate-pulse" />
           </div>
@@ -661,7 +703,7 @@ export default function Home() {
       )}
 
       <div className="w-full max-w-md space-y-6 pb-20">
-        {/* Top Bar - Editorial Minimalist Header */}
+        {/* Top Bar */}
         <header className="flex items-center justify-between border-b border-zinc-800/40 pb-4 pt-2">
           {renderBrandHeader()}
 
@@ -669,7 +711,7 @@ export default function Home() {
             {isPaid ? (
               <span className="px-2.5 py-1 rounded text-[11px] font-medium bg-zinc-900 text-zinc-200 border border-zinc-800 flex items-center gap-1">
                 <Crown className="w-3 h-3 text-amber-400" />
-                <span>PRO</span>
+                <span>{tier === 'pro' ? 'PRO' : 'PLUS'}</span>
               </span>
             ) : (
               <button
@@ -686,7 +728,7 @@ export default function Home() {
           </div>
         </header>
 
-        {/* Navigation Tabs - Editorial Underline Style */}
+        {/* Navigation Tabs */}
         <nav className="flex items-center gap-6 border-b border-zinc-800/40 pb-3 text-xs font-medium">
           <button
             onClick={() => setActiveTab('analyze')}
@@ -734,7 +776,6 @@ export default function Home() {
         {activeTab === 'analyze' && (
           <main className="space-y-6">
             <div className="space-y-4">
-              {/* Person Memory Link */}
               {isPaid && memories.length > 0 && (
                 <div className="flex justify-end">
                   <div className="flex items-center gap-1.5 bg-zinc-900/60 border border-zinc-800/80 rounded px-2.5 py-1">
@@ -756,13 +797,14 @@ export default function Home() {
                   </div>
                 </div>
               )}
-<ScreenshotImport
-  lang="tr"
-  onExtractText={(text) =>
-    setMessage((prev) => (prev ? `${prev}\n\n${text}` : text))
-  }
-/>
-              {/* Main Message Input Area */}
+
+              <ScreenshotImport
+                lang="tr"
+                onExtractText={(text) =>
+                  setMessage((prev) => (prev ? `${prev}\n\n${text}` : text))
+                }
+              />
+
               <textarea
                 rows={5}
                 value={message}
@@ -878,7 +920,6 @@ export default function Home() {
             {/* ANALYSIS RESULT SECTION */}
             {result && (
               <section className="border-t border-zinc-800/60 pt-6 space-y-6">
-                {/* Atmospheric Scene Art */}
                 <div className="relative w-full h-44 overflow-hidden rounded-2xl border border-zinc-800/80 shadow-2xl bg-zinc-900 mb-2">
                   <img
                     src={getArtForAnalysis(result)}
@@ -891,7 +932,6 @@ export default function Home() {
                   </span>
                 </div>
 
-                {/* Score & Archetype Header */}
                 <div className="flex items-baseline justify-between">
                   <div>
                     <span className="text-[11px] uppercase tracking-widest text-zinc-500 font-medium">
@@ -912,7 +952,6 @@ export default function Home() {
                   </div>
                 </div>
 
-                {/* Red Flags / Clean Status Hairline Banner */}
                 <div className="border-y border-zinc-800/40 py-3 flex items-center justify-between text-xs">
                   <div
                     className={`flex items-center gap-2 font-medium ${
@@ -928,7 +967,6 @@ export default function Home() {
                   </div>
                 </div>
 
-                {/* Summary Paragraph */}
                 <div className="space-y-3">
                   <p className="text-sm font-light text-zinc-300 leading-relaxed">
                     {result.summary}
@@ -945,7 +983,6 @@ export default function Home() {
                   )}
                 </div>
 
-                {/* Paid Deep Insight & Replies */}
                 {isPaid ? (
                   <div className="space-y-6 pt-2">
                     <div className="border-t border-zinc-800/60 pt-4 space-y-2">
@@ -994,7 +1031,6 @@ export default function Home() {
                       </div>
                     </div>
 
-                    {/* Save to Person Profile */}
                     <div className="border-t border-zinc-800/60 pt-4 flex gap-2">
                       <input
                         type="text"
@@ -1040,7 +1076,6 @@ export default function Home() {
                   </div>
                 )}
 
-                {/* Share Card & Test Draft Reply */}
                 <div className="border-t border-zinc-800/60 pt-6 space-y-6">
                   <div className="space-y-2">
                     <button
@@ -1186,8 +1221,6 @@ export default function Home() {
         {/* TAB 3: UPCOMING MODULES */}
         {activeTab === 'modules' && (
           <section className="space-y-3">
-            
-
             <div className="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-4 space-y-1.5">
               <div className="flex items-center justify-between">
                 <h3 className="text-sm font-bold text-white flex items-center gap-2">
@@ -1322,7 +1355,7 @@ export default function Home() {
             <div className="space-y-2.5">
               {/* PRO PLAN */}
               <div
-                onClick={() => setBillingNoticeOpen(true)}
+                onClick={() => handlePlanPurchase('dobra_pro_monthly')}
                 className="cursor-pointer p-3.5 rounded-2xl bg-gradient-to-r from-rose-500/20 to-violet-600/20 border-2 border-rose-500 space-y-1"
               >
                 <div className="flex items-center justify-between">
@@ -1364,7 +1397,7 @@ export default function Home() {
 
               {/* PLUS PLAN */}
               <div
-                onClick={() => setBillingNoticeOpen(true)}
+                onClick={() => handlePlanPurchase('dobra_plus_weekly')}
                 className="cursor-pointer p-3.5 rounded-2xl bg-zinc-950 border border-zinc-800 hover:border-zinc-700 space-y-1"
               >
                 <div className="flex items-center justify-between">
@@ -1399,7 +1432,7 @@ export default function Home() {
             {/* TEK SEFERLİK PAKETLER */}
             <div className="grid grid-cols-2 gap-2 pt-1">
               <button
-                onClick={() => setBillingNoticeOpen(true)}
+                onClick={() => handlePlanPurchase('dobra_pack_10')}
                 className="p-3 rounded-2xl bg-zinc-950 border border-zinc-800 text-left hover:border-zinc-700"
               >
                 <div className="text-xs font-bold text-white">
@@ -1427,7 +1460,7 @@ export default function Home() {
               </button>
 
               <button
-                onClick={() => setBillingNoticeOpen(true)}
+                onClick={() => handlePlanPurchase('dobra_pack_25')}
                 className="p-3 rounded-2xl bg-zinc-950 border border-zinc-800 text-left hover:border-zinc-700"
               >
                 <div className="text-xs font-bold text-white">
@@ -1453,6 +1486,30 @@ export default function Home() {
                   {lang === 'tr' ? '25 Derin Analiz (Süresiz)' : '25 Deep Reads (Never expires)'}
                 </div>
               </button>
+            </div>
+
+            {/* SATIN ALIMLARI GERİ YÜKLE */}
+            <div className="border-t border-zinc-800 pt-3 space-y-1.5">
+              <button
+                type="button"
+                disabled={restoreLoading}
+                onClick={handleRestore}
+                className="w-full py-2.5 rounded-xl bg-zinc-950 hover:bg-zinc-800 border border-zinc-800 text-xs font-medium text-zinc-200 flex items-center justify-center gap-2 transition disabled:opacity-50"
+              >
+                <RefreshCw className={`w-3.5 h-3.5 ${restoreLoading ? 'animate-spin' : ''}`} />
+                <span>
+                  {restoreLoading
+                    ? lang === 'tr'
+                      ? 'Kontrol ediliyor...'
+                      : 'Checking...'
+                    : lang === 'tr'
+                    ? 'Satın Alımları Geri Yükle'
+                    : 'Restore Purchases'}
+                </span>
+              </button>
+              {restoreMsg && (
+                <p className="text-[11px] text-zinc-400 text-center">{restoreMsg}</p>
+              )}
             </div>
 
             {/* HEDİYE KODU KULLAN BÖLÜMÜ */}
@@ -1498,30 +1555,35 @@ export default function Home() {
                 <X className="w-4 h-4" />
               </button>
             </div>
-            <div className="text-xs text-zinc-300 space-y-2 leading-relaxed">
+            <div className="text-xs text-zinc-300 space-y-2.5 leading-relaxed">
               <p>
-                <strong>
-                  {lang === 'tr' ? '1. Sıfır Sunucu Kaydı:' : '1. Zero Server Logs:'}
-                </strong>{' '}
-                {lang === 'tr'
-                  ? 'Analiz için yapıştırdığınız mesajlar hiçbir veritabanına kaydedilmez. İstek yalnızca geçici bellek (RAM) üzerinde işlenir ve yanıt üretildiği an silinir.'
-                  : 'Messages pasted for analysis are never stored in any database. Requests are processed strictly in volatile memory (RAM) and discarded immediately.'}
+                <strong>1. Sıfır Sunucu Kaydı:</strong> Analiz için yapıştırdığınız mesajlar hiçbir veritabanına kaydedilmez. İstek yalnızca geçici bellek (RAM) üzerinde işlenir ve yanıt üretildiği an silinir.
               </p>
               <p>
-                <strong>
-                  {lang === 'tr' ? '2. Cihaz İçi 14 Günlük Hafıza:' : '2. On-Device 14-Day Memory:'}
-                </strong>{' '}
-                {lang === 'tr'
-                  ? 'Kaydettiğiniz kişi özetleri yalnızca kendi cihazınızın yerel depolama alanında tutulur ve 14 gün sonunda otomatik olarak silinir.'
-                  : 'Saved person summaries remain strictly in your device local storage and auto-delete after 14 days.'}
+                <strong>2. Cihaz İçi 14 Günlük Hafıza:</strong> Kaydettiğiniz kişi özetleri yalnızca kendi cihazınızın yerel depolama alanında tutulur ve 14 gün sonunda otomatik olarak silinir.
               </p>
               <p>
-                <strong>
-                  {lang === 'tr' ? '3. Yasal Sorumluluk Reddi:' : '3. Legal Disclaimer:'}
-                </strong>{' '}
-                {lang === 'tr'
-                  ? 'Dobra / Vera (Kage) yapay zeka tabanlı bir iletişim içgörü aracıdır. Sunulan değerlendirmeler kesin yargı niteliği taşımaz; profesyonel psikolojik danışmanlık, terapi, tıbbi veya hukuki tavsiye yerine geçmez.'
-                  : 'Dobra / Vera (by Kage) is an AI-based communication insight tool. Outputs do not constitute professional psychological counseling, therapy, medical, or legal advice.'}
+                <strong>3. Reklamlar (Google AdMob):</strong> Ücretsiz kullanım hakkını artırmak için sunulan ödüllü reklamlar Google AdMob altyapısı üzerinden sağlanır.
+              </p>
+              <p>
+                <strong>4. Abonelikler (Google Play &amp; RevenueCat):</strong> Dobra Plus/Pro abonelikleri ve paketler yalnızca Google Play Billing üzerinden işlenir. Kart bilgileriniz Dobra tarafından saklanmaz; abonelik doğrulama ve geri yükleme için RevenueCat altyapısı kullanılır.
+              </p>
+              <p>
+                <strong>5. İptal ve İade:</strong> Abonelikler dönem bitiminden en az 24 saat önce iptal edilmediği sürece yenilenir. İstediğiniz zaman <em>Google Play Store &gt; Ödemeler ve abonelikler</em> menüsünden iptal edebilirsiniz.
+              </p>
+              <p>
+                <strong>6. Yasal Sorumluluk Reddi:</strong> Dobra (Kage) yapay zeka tabanlı bir iletişim içgörü aracıdır; profesyonel psikolojik, tıbbi veya hukuki tavsiye yerine geçmez.
+              </p>
+              <p className="pt-2 border-t border-zinc-800 flex items-center justify-between text-[11px]">
+                <span className="text-zinc-400">kageappsupport@gmail.com</span>
+                <a
+                  href="/privacy"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-rose-400 hover:underline font-medium"
+                >
+                  Tam Sayfa →
+                </a>
               </p>
             </div>
           </div>
