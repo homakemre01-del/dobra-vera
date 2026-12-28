@@ -708,23 +708,25 @@ export default function Home() {
           {renderBrandHeader()}
 
           <div className="flex items-center gap-2">
-            {isPaid ? (
-              <span className="px-2.5 py-1 rounded text-[11px] font-medium bg-zinc-900 text-zinc-200 border border-zinc-800 flex items-center gap-1">
-                <Crown className="w-3 h-3 text-amber-400" />
-                <span>{tier === 'pro' ? 'PRO' : 'PLUS'}</span>
+            <button
+              type="button"
+              onClick={() => {
+                setBillingNoticeOpen(false);
+                setPaywallOpen(true);
+              }}
+              className="relative z-20 px-2.5 py-1 rounded text-[11px] font-medium bg-zinc-900 hover:bg-zinc-800 active:scale-95 text-zinc-200 border border-zinc-800 transition flex items-center gap-1 cursor-pointer"
+            >
+              <Crown className={`w-3 h-3 ${isPaid ? 'text-amber-400' : 'text-rose-400'}`} />
+              <span>
+                {isPaid
+                  ? tier === 'pro'
+                    ? 'PRO'
+                    : 'PLUS'
+                  : has50Discount
+                  ? 'PLUS %50'
+                  : 'PLUS'}
               </span>
-            ) : (
-              <button
-                onClick={() => {
-                  setBillingNoticeOpen(false);
-                  setPaywallOpen(true);
-                }}
-                className="px-2.5 py-1 rounded text-[11px] font-medium bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-zinc-800 transition flex items-center gap-1"
-              >
-                <Crown className="w-3 h-3 text-rose-400" />
-                <span>{has50Discount ? 'PLUS %50' : 'PLUS'}</span>
-              </button>
-            )}
+            </button>
           </div>
         </header>
 
